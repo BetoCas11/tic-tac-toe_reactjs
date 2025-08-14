@@ -15,12 +15,12 @@ const checkWinnerFrom = (boardToCheck) => {
   };
 
 const checkEndGame = (newBoard) => {
-    //Revisa que los espacios estén llenos, y ya que no hubo coincidencia con la otra función arroja el empate:
     return newBoard.every(square => square !== null);
   };
 
   const resetGame = (setBoard, setGamerTurn, setWinner)  => {
-    // location.reload(); Dentro de React, y en general, es más conveniente actualizar los propios estados para que no recargue los recursos:
+    localStorage.removeItem('board');
+    localStorage.removeItem('turn');
     setBoard(Array(9).fill(null));
     setGamerTurn(TURNS.X);
     setWinner(null);

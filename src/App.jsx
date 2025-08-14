@@ -9,8 +9,12 @@ import { Header } from './components/header';
 
 
 function App() {
-const [board, setBoard] = useState(Array(9).fill(null)); 
-const [gamerTurn, setGamerTurn] = useState(TURNS.X);
+const [board, setBoard] = useState(() => {
+  return JSON.parse(localStorage.getItem('board')) ??  Array(9).fill(null);
+}); 
+const [gamerTurn, setGamerTurn] = useState(() => {
+  return  JSON.parse(localStorage.getItem('turn')) ??  TURNS.X;
+});
 const [winner, setWinner] = useState(null); 
 const updates = {
   setBoard, 
@@ -22,11 +26,18 @@ const updateBoard = (itemIndex) => {
   if (board[itemIndex] || winner) return; 
 
   const newTurn = gamerTurn === TURNS.X ? TURNS.O : TURNS.X; 
-  setGamerTurn(newTurn);
+  setGamerTurn(() => {
+    localStorage.setItem('turn', JSON.stringify(newTurn));
+    return newTurn;
+  });
 
   const newBoard = [...board];
   newBoard[itemIndex] = gamerTurn;
-  setBoard(newBoard); 
+  setBoard(prevV => { 
+    localStorage.setItem('board', JSON.stringify(newBoard));
+    return newBoard;
+  }); 
+
 
   const newWinner = checkWinnerFrom(newBoard);
   if(newWinner) {
